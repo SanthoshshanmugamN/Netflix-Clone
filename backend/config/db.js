@@ -2,15 +2,11 @@ import mongoose from "mongoose";
 import { ENV_VARS } from "./envVars.js";
 
 export const connectDB = async () => {
-    try {
-        if (!ENV_VARS.MONGO_URI) {
-            throw new Error("MONGO_URI is not defined in environment variables");
-        }
-
-        const conn = await mongoose.connect(ENV_VARS.MONGO_URI); // No options required for the latest driver
-        console.log(`MongoDB Connected: ${conn.connection.host}`);
-    } catch (error) {
-        console.error(`Error Connecting to MongoDB: ${error.message}`);
-        process.exit(1); // Terminate the process on connection failure
-    }
+	try {
+		const conn = await mongoose.connect(ENV_VARS.MONGO_URI);
+		console.log("MongoDB connected: " + conn.connection.host);
+	} catch (error) {
+		console.error("Error connecting to MONGODB: " + error.message);
+		process.exit(1); // 1 means there was an error, 0 means success
+	}
 };
